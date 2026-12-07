@@ -17,7 +17,6 @@ import de.jrpie.android.launcher.icons.IconPack
 class DetailedAppInfo(
     private val app: AppInfo,
     private val label: CharSequence,
-    private val icon: Drawable?,
     private val privateSpace: Boolean,
     private val removable: Boolean = true,
 ) : AbstractDetailedAppInfo {
@@ -25,7 +24,6 @@ class DetailedAppInfo(
     constructor(activityInfo: LauncherActivityInfo, icon: Drawable?, private: Boolean) : this(
         AppInfo.fromLauncherActivityInfo(activityInfo),
         activityInfo.label,
-        icon,
         private,
         // App can be uninstalled iff it is not a system app
         activityInfo.applicationInfo.flags.and(ApplicationInfo.FLAG_SYSTEM) == 0
@@ -36,8 +34,8 @@ class DetailedAppInfo(
         return label.toString()
     }
 
-    override fun getIcon(context: Context): Drawable? {
-        return icon
+    override fun getIcon(context: Context): Drawable {
+        return IconCache.getIcon(context,app)
     }
 
     override fun getRawInfo(): AppInfo {

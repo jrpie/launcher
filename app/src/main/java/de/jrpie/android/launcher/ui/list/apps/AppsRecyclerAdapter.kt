@@ -3,6 +3,9 @@ package de.jrpie.android.launcher.ui.list.apps
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.graphics.Rect
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.DrawableWrapper
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -85,7 +88,9 @@ class AppsRecyclerAdapter(
         val appIcon = appsListDisplayed[i].getIcon(activity)
 
         viewHolder.img.transformMonochrome(grayscale, colorTheme)
-        viewHolder.img.setImageDrawable(appIcon?.constantState?.newDrawable() ?: appIcon)
+
+        viewHolder.img.setImageDrawable(appIcon)
+
 
         if (layout.useBadgedText) {
             appLabel = activity.packageManager.getUserBadgedLabel(
