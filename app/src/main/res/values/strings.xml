@@ -199,6 +199,8 @@
     <string name="settings_apps_hide_bound_apps">Don\'t show apps that are bound to a gesture in the app list</string>
     <string name="settings_apps_hide_paused_apps">Hide paused apps</string>
     <string name="settings_apps_hide_private_space_apps">Hide private space from app list</string>
+    <string name="settings_apps_icon_disk_cache">Cache app icons on disk</string>
+    <string name="settings_apps_icon_disk_cache_summary">Faster icon loading after a restart</string>
     <string name="settings_list_layout">Layout of app list</string>
     <string name="settings_list_reverse_layout">Reverse the app list</string>
     <string name="settings_list_app_name_format">Names of Apps</string>
