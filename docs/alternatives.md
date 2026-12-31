@@ -170,6 +170,7 @@ Seems to be a regular (grid of apps) launcher.
 ---
 
 ### DastLauncher
+
 **License:** `Apache-2.0`  
 [Website](https://dastlauncher.app/) | [Repository](https://github.com/danielsebesta/DastLauncher) | [GitHub Releases](https://github.com/danielsebesta/DastLauncher/releases/latest)
 
@@ -180,10 +181,10 @@ List-first launcher for Android 10+ with an alphabet rail that can sit on either
 #### Features:
 
 :white_check_mark: Search: `Apps` `App shortcuts` `Contacts` `Device settings`  
-:grey_question: Search history  
+:x: Search history  
 :white_check_mark: Customizable gestures: `tap and swipe actions on the Dast Button`  
 :white_check_mark: Folders  
-:grey_question: Tags  
+:x: Tags  
 :white_check_mark: Rename apps  
 :white_check_mark: Widgets  
 :white_check_mark: Private space  
@@ -440,7 +441,7 @@ Similar to OLauncher?
 | [Fossify](#Fossify)                                  | :white_check_mark: | :x:                | :x:                   | :white_check_mark: | :x:                | :white_check_mark: | :white_check_mark: | :grey_question:    | :x:                | :white_check_mark: | :x:                | :white_check_mark: |
 | [Lawnchair](#Lawnchair)                              | :white_check_mark: | :white_check_mark: | :white_check_mark:    | :white_check_mark: | :x:                | :white_check_mark: | :white_check_mark: | :grey_question:    | :grey_question:    | :x:                | :white_check_mark: | :white_check_mark: |
 | [Rootless Pixel Launcher](#Rootless-Pixel-Launcher)  | :white_check_mark: | :x:                | :x:                   | :x:                | :x:                | :x:                | :warning:          | :grey_question:    | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x:                |
-| [DastLauncher](#dastlauncher) | :white_check_mark: | :grey_question: | :white_check_mark: | :white_check_mark: | :grey_question: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| [DastLauncher](#dastlauncher) | :white_check_mark: | :x: | :white_check_mark: | :white_check_mark: | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | [KISS Launcher](#KISS-Launcher)                      | :white_check_mark: | :white_check_mark: | :white_check_mark:    | :x:                | :white_check_mark: | :white_check_mark: | :white_check_mark: | :grey_question:    | :white_check_mark: | :white_check_mark: | :white_check_mark: | :grey_question:    |
 | [Lunar Launcher](#Lunar-Launcher)                    | :white_check_mark: | :x:                | :x:                   | :x:                | :x:                | :x:                | :x:                | :grey_question:    | :x:                | :white_check_mark: | :x:                | :x:                |
 | [OLauncher](#OLauncher)                              | :white_check_mark: | :x:                | :white_check_mark:    | :x:                | :x:                | :white_check_mark: | :x:                | :grey_question:    | :white_check_mark: | :grey_question:    | :x:                | :grey_question:    |
