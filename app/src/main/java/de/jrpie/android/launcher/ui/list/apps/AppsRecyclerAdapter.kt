@@ -177,10 +177,9 @@ class AppsRecyclerAdapter(
     /**
      * The function [setSearchString] is used to search elements within this [RecyclerView].
      */
-    fun setSearchString(search: String) {
+    fun setSearchString(search: String, triggerAutoLaunch: Boolean) {
         appFilter.query = search
-        updateAppsList(true)
-
+        updateAppsList(triggerAutoLaunch)
     }
 
     fun setFavoritesVisibility(v: AppFilter.Companion.AppSetVisibility) {
