@@ -108,8 +108,17 @@ class ListFragmentApps : Fragment(), UIObject {
         binding.listAppsSearchview.setOnQueryTextListener(object :
             androidx.appcompat.widget.SearchView.OnQueryTextListener {
 
+            // The search text can outlive the adapter, so track it here.
+            private var previousText = binding.listAppsSearchview.query.toString()
+
+            /** True if [new] is [old] with one contiguous piece removed, e.g. by backspace. */
+            private fun isDeletion(old: String, new: String): Boolean =
+                new.length < old.length &&
+                    old.commonPrefixWith(new).length + old.commonSuffixWith(new).length >= new.length
+
             override fun onQueryTextSubmit(query: String): Boolean {
-                appsRecyclerAdapter.setSearchString(query)
+                // Submitting is handled explicitly below.
+                appsRecyclerAdapter.setSearchString(query, triggerAutoLaunch = false)
 
                 if (LauncherPreferences.functionality().searchWeb()) {
                     val i = Intent(Intent.ACTION_WEB_SEARCH).putExtra("query", query)
@@ -131,6 +140,8 @@ class ListFragmentApps : Fragment(), UIObject {
             }
 
             override fun onQueryTextChange(newText: String): Boolean {
+                val deletion = isDeletion(previousText, newText)
+                previousText = newText
 
                 if (newText == " " &&
                     !appsRecyclerAdapter.disableAutoLaunch &&
@@ -146,7 +157,8 @@ class ListFragmentApps : Fragment(), UIObject {
                     return false
                 }
 
-                appsRecyclerAdapter.setSearchString(newText)
+                // Deleting characters should never launch an app.
+                appsRecyclerAdapter.setSearchString(newText, triggerAutoLaunch = !deletion)
                 return false
             }
         })
